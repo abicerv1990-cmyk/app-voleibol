@@ -113,7 +113,7 @@ class _EntrenamientoPageState extends State<EntrenamientoPage> {
     );
   }
 
-  @overrideq
+  @override
   Widget build(BuildContext context) {
     final hechas = sesiones.where((s) => s.completada).length;
     final progreso = sesiones.isEmpty ? 0.0 : hechas / sesiones.length;
