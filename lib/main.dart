@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'datos.dart';
 import 'marcador_page.dart';
 import 'jugadores_page.dart';
 import 'estadisticas_page.dart';
 import 'entrenamiento_page.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await datos.cargar();
   runApp(const VoleibolApp());
 }
 
@@ -14,7 +17,7 @@ class VoleibolApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Voleibol',
+      title: 'VoleyStats',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),

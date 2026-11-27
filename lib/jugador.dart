@@ -1,9 +1,11 @@
 class Jugador {
+  int? id;
   final String nombre;
   final int numero;
   final String posicion;
 
   Jugador({
+    this.id,
     required this.nombre,
     required this.numero,
     required this.posicion,
