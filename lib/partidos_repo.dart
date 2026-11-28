@@ -77,6 +77,47 @@ class RepoPartidos {
     });
   }
 
+  // Actualiza un partido ya guardado (y vuelve a escribir sus sets)
+  static Future<void> actualizarPartido({
+    required int id,
+    required DateTime fecha,
+    required String equipoA,
+    required String equipoB,
+    required String local,
+    required int setsA,
+    required int setsB,
+    required List<String> sets,
+  }) async {
+    final db = await BaseDatos.db;
+    final ganador = setsA > setsB ? equipoA : equipoB;
+    await db.transaction((txn) async {
+      await txn.update(
+        'partidos',
+        {
+          'fecha': fecha.toIso8601String(),
+          'equipo_a': equipoA,
+          'equipo_b': equipoB,
+          'local': local,
+          'sets_a': setsA,
+          'sets_b': setsB,
+          'ganador': ganador,
+        },
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      await txn.delete('sets_partido', where: 'partido_id = ?', whereArgs: [id]);
+      for (var i = 0; i < sets.length; i++) {
+        final partes = sets[i].split('-');
+        await txn.insert('sets_partido', {
+          'partido_id': id,
+          'numero': i + 1,
+          'puntos_a': int.tryParse(partes[0].trim()),
+          'puntos_b': partes.length > 1 ? int.tryParse(partes[1].trim()) : null,
+        });
+      }
+    });
+  }
+
   static String _texto(Object? v) => v == null ? '?' : '$v';
 
   static Future<List<PartidoGuardado>> listarPartidos() async {
